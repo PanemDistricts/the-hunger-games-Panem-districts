@@ -1,60 +1,719 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Welk district past bij jou?</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#111310;color:#f5f0e2;font-family:Georgia,serif;min-height:100vh}main{max-width:760px;margin:auto;padding:45px 22px 65px}.eyebrow{color:#d2ae6b;font:700 12px Arial;letter-spacing:3px;text-transform:uppercase}.top{display:flex;align-items:center;gap:12px}.symbol{border:1px solid #b89459;color:#dfbd7b;border-radius:50%;width:43px;height:43px;display:grid;place-items:center;font-size:23px}h1{font-size:clamp(38px,7vw,65px);line-height:1.04;margin:35px 0 15px;font-weight:normal}h2{font-size:clamp(27px,5vw,39px);line-height:1.2;font-weight:normal;margin:24px 0}h2:focus{outline:none}.gold{color:#dbb66d}p{color:#bbbbae;font:16px/1.7 Arial}.card{background:#1b1e19;border:1px solid #393d31;border-radius:12px;padding:clamp(22px,5vw,38px);margin-top:32px}.btn,.choice{font:600 15px Arial;border:0;cursor:pointer;border-radius:7px}.btn{background:#d6b473;color:#181914;padding:16px 24px}.btn:hover{background:#e8c98d}.secondary{background:transparent;color:#c5c6b8;border:1px solid #626657;margin-top:14px}.choice{width:100%;text-align:left;background:#252921;border:1px solid #454a3b;color:#f4f1e7;padding:17px 18px;line-height:1.4;margin:0 0 10px;display:flex;gap:14px;align-items:center}.choice:hover,.choice:focus-visible{border-color:#d6b473;background:#303326}.letter{color:#d6b473;border:1px solid #766645;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;flex:none;font-size:12px}.progress{height:5px;background:#35392e;border-radius:9px;overflow:hidden;margin:16px 0 28px}.progress span{display:block;background:#d6b473;height:100%;transition:width .25s}.meta{display:flex;justify-content:space-between;font:12px Arial;color:#b9bcae;letter-spacing:1px;text-transform:uppercase}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.small{font-size:13px;color:#a9ae9f}.result-number{font-size:76px;color:#d6b473;line-height:1;margin:18px 0 0}.badge{display:inline-block;border:1px solid #735f3e;color:#dfc58e;padding:7px 10px;border-radius:4px;font:11px Arial;letter-spacing:1px;text-transform:uppercase}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tags span{background:#303429;color:#e3ddc9;border-radius:20px;padding:8px 12px;font:13px Arial}footer{margin-top:36px;color:#8a9180;font:12px/1.6 Arial}button:focus-visible{outline:2px solid #e8c98d;outline-offset:3px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welk district past bij jou?</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, serif;
+      color: #fff3e0;
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          #682015 0%,
+          #350e0a 30%,
+          #120807 75%
+        );
+    }
+
+    main {
+      max-width: 820px;
+      margin: auto;
+      padding: 45px 22px 65px;
+    }
+
+    .top {
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: #ffd185;
+      font: 700 12px Arial, sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 9px #f86f26;
+    }
+
+    .logo-wrap {
+      text-align: center;
+      margin: 24px auto 0;
+    }
+
+    .logo {
+      width: 220px;
+      height: 220px;
+      max-width: 60vw;
+      max-height: 60vw;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      border: 2px solid #d99035;
+      box-shadow:
+        0 0 38px #eb6d2770,
+        0 8px 30px #000b;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 72px);
+      line-height: 1.05;
+      margin: 30px 0 15px;
+      text-align: center;
+      text-shadow: 0 4px 20px #000;
+    }
+
+    h2 {
+      font-size: clamp(27px, 5vw, 39px);
+      line-height: 1.2;
+      margin: 24px 0;
+      color: #fff3dd;
+    }
+
+    h2:focus {
+      outline: none;
+    }
+
+    .gold {
+      color: #f5bf67;
+    }
+
+    p {
+      color: #ead9c7;
+      font: 16px/1.7 Arial, sans-serif;
+    }
+
+    .intro {
+      max-width: 620px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 17px;
+      text-shadow: 0 2px 6px #000;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      margin-top: 32px;
+      padding: clamp(22px, 5vw, 38px);
+      background: linear-gradient(
+        145deg,
+        rgba(80, 20, 15, 0.96),
+        rgba(24, 12, 10, 0.97)
+      );
+      border: 1px solid #b47838;
+      border-radius: 20px;
+      box-shadow:
+        0 16px 70px #000a,
+        0 0 28px #d5622020;
+    }
+
+    .card::before {
+      content: "✦";
+      position: absolute;
+      right: 26px;
+      top: 15px;
+      color: #e5a84c;
+      font-size: 23px;
+      opacity: 0.7;
+    }
+
+    .btn,
+    .choice {
+      font: 600 15px Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 16px 24px;
+      color: #281007;
+      background: linear-gradient(135deg, #fbd37e, #d78b34);
+      border: 1px solid #ffdb8d;
+      border-radius: 9px;
+      box-shadow: 0 5px 20px #d56e253d;
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .secondary {
+      margin-top: 14px;
+      color: #ffe3ba;
+      background: transparent;
+      border: 1px solid #a87b53;
+      box-shadow: none;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      margin: 0 0 10px;
+      padding: 17px 18px;
+      text-align: left;
+      line-height: 1.4;
+      color: #fff3e0;
+      background: linear-gradient(100deg, #512219, #321915);
+      border: 1px solid #8a4c34;
+      border-radius: 12px;
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    .choice:hover,
+    .choice:focus-visible {
+      background: #793522;
+      border-color: #ffc45d;
+      transform: translateX(5px);
+    }
+
+    .letter {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 28px;
+      height: 28px;
+      color: #ffdf9a;
+      background: #6c2b1d;
+      border: 1px solid #d6a354;
+      border-radius: 50%;
+      font-size: 12px;
+    }
+
+    .progress {
+      height: 8px;
+      margin: 16px 0 28px;
+      overflow: hidden;
+      background: #4d2b21;
+      border-radius: 9px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #d75522, #ffd06a);
+      box-shadow: 0 0 12px #f9892c;
+      transition: width 0.25s;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      color: #e9c79e;
+      font: 12px Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 9px 13px;
+      color: #ffdc94;
+      background: #5a2318;
+      border: 1px solid #b9874a;
+      border-radius: 5px;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .result-number {
+      margin: 18px 0 0;
+      color: #ffbf59;
+      font-size: 76px;
+      font-weight: bold;
+      line-height: 1;
+      text-shadow: 0 0 25px #e75f27;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .tags span {
+      padding: 8px 12px;
+      color: #ffe3b2;
+      background: #68291c;
+      border: 1px solid #995238;
+      border-radius: 20px;
+      font: 13px Arial, sans-serif;
+    }
+
+    .small {
+      color: #d3b9a2;
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 36px;
+      color: #d0aa8e;
+      text-align: center;
+      font: 12px/1.6 Arial, sans-serif;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #ffe4a8;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 28px 17px 50px;
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .card {
+        border-radius: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main>
-<div class="top"><div class="symbol">✦</div><div class="eyebrow">Een quiz voor fans van The Hunger Games</div></div>
-<div id="app" aria-live="polite"></div>
-<footer>Onafhankelijke fanquiz · Niet verbonden aan de officiële makers van The Hunger Games.</footer>
-</main>
-<script>
-const districts=[
-{n:1,name:"Luxe",work:"luxeproducten en juwelen",desc:"Je houdt van schoonheid, kwaliteit en jezelf onderscheiden. Je hebt oog voor presentatie en gaat graag voor een resultaat waar je trots op kunt zijn.",tags:["Ambitieus","Creatief","Oog voor detail"]},
-{n:2,name:"Steen en kracht",work:"steenbewerking en verdediging",desc:"Je bent vastberaden en houdt ervan om sterk te staan, zeker wanneer anderen op je rekenen. Je voelt je thuis in een omgeving waar discipline en doorzettingsvermogen tellen.",tags:["Vastberaden","Moedig","Gedisciplineerd"]},
-{n:3,name:"Technologie",work:"technologie en elektronica",desc:"Je denkt graag na over hoe dingen werken. Met nieuwsgierigheid en slimme oplossingen pak je problemen aan die anderen misschien over het hoofd zien.",tags:["Nieuwsgierig","Analytisch","Vindingrijk"]},
-{n:4,name:"Visserij",work:"visserij en het leven aan zee",desc:"Je bent zelfstandig, handig en past je goed aan. Net als de inwoners van het vissersdistrict vertrouw je op je vaardigheden en blijf je kalm wanneer het moeilijk wordt.",tags:["Zelfstandig","Handig","Flexibel"]},
-{n:5,name:"Energie",work:"energie en elektriciteit",desc:"Je ziet graag hoe alles met elkaar verbonden is. Je vindt het interessant om oplossingen te bedenken die een hele gemeenschap vooruithelpen.",tags:["Praktisch","Nieuwsgierig","Oplossingsgericht"]},
-{n:6,name:"Transport",work:"transport en vervoer",desc:"Je houdt ervan om vooruit te gaan en nieuwe wegen te ontdekken. Je bent flexibel en denkt graag na over hoe mensen en middelen op de juiste plek komen.",tags:["Avontuurlijk","Flexibel","Praktisch"]},
-{n:7,name:"Hout",work:"bosbouw en houtbewerking",desc:"Je steekt graag de handen uit de mouwen en voelt je thuis in de natuur. Je bent rechtuit en blijft doorwerken wanneer een taak lastig wordt.",tags:["Sterk","Rechtuit","Doorzetter"]},
-{n:8,name:"Textiel",work:"textiel en kleding",desc:"Je maakt graag iets bruikbaars met je eigen handen. Je hebt oog voor vorm en detail en werkt met geduld aan een resultaat dat anderen kunnen gebruiken.",tags:["Creatief","Geduldig","Handig"]},
-{n:9,name:"Graan",work:"graanproductie",desc:"Je bent betrouwbaar en begrijpt dat ook het werk achter de schermen belangrijk is. Je zet door en helpt graag mee aan iets waar iedereen baat bij heeft.",tags:["Betrouwbaar","Geduldig","Behulpzaam"]},
-{n:10,name:"Veeteelt",work:"veeteelt",desc:"Je zorgt graag voor anderen en bent niet bang om verantwoordelijkheid te nemen. Je houdt van praktisch werk en voelt goed aan wat mensen of dieren nodig hebben.",tags:["Zorgzaam","Verantwoordelijk","Praktisch"]},
-{n:11,name:"Landbouw",work:"landbouw en oogsten",desc:"Je bent veerkrachtig, zorgzaam en hecht veel waarde aan eerlijkheid. Je werkt hard en vindt het belangrijk om de mensen om je heen te steunen.",tags:["Veerkrachtig","Zorgzaam","Rechtvaardig"]},
-{n:12,name:"Mijnbouw",work:"steenkoolmijnen",desc:"Je bent vindingrijk en trouw aan de mensen die belangrijk voor je zijn. Ook als de omstandigheden moeilijk zijn, zoek je een manier om door te gaan.",tags:["Trouw","Vindingrijk","Veerkrachtig"]}
-];
-/* 15 vragen, elk antwoord telt voor 2 districten. Elk district komt exact 10 keer voor. */
-const questions=[
-["Je krijgt een vrije dag in Panem. Wat doe je?",["Een zware training of klus aanpakken",[2,7]],["Een tocht langs het water maken",[4,6]],["Helpen op een boerderij",[9,10]],["Tijd doorbrengen met mijn naasten",[11,12]]],
-["Welke taak neem je op tijdens het oogstfeest?",["De versiering en kleding verzorgen",[1,8]],["De lichten en machines regelen",[3,5]],["Het eten klaarmaken",[9,10]],["Iedereen aanmoedigen om vol te houden",[11,12]]],
-["Een brug is ingestort. Wat doe je?",["Een mooi, stevig nieuw ontwerp maken",[1,8]],["Zwaar materiaal helpen verplaatsen",[2,7]],["Een andere route zoeken",[4,6]],["Samen een noodoplossing bedenken",[11,12]]],
-["Je mag een nieuw beroep leren. Welk kies je?",["Kleermaker of juwelier",[1,8]],["Bewaker of houthakker",[2,7]],["Technicus",[3,5]],["Veehouder of graanteler",[9,10]]],
-["Wat is jouw sterkste kant?",["Oog voor schoonheid en detail",[1,8]],["Kracht en doorzettingsvermogen",[2,7]],["Slim problemen oplossen",[3,5]],["Me overal aan aanpassen",[4,6]]],
-["Wat bewonder je het meest in Katniss?",["Haar moed tegenover onrecht",[2,12]],["Haar overlevingsinstinct in de natuur",[4,7]],["Haar geduld en precisie met pijl en boog",[8,9]],["Haar zorg voor haar familie",[10,11]]],
-["Je moet iets nieuws bedenken voor je district. Wat wordt het?",["Een slimme uitvinding",[1,3]],["Een betere manier om het bos te gebruiken",[4,7]],["Een netwerk dat districten verbindt",[5,6]],["Een nieuwe techniek voor stof of graan",[8,9]]],
-["Wat vind je het belangrijkst in een bondgenoot?",["Standvastigheid",[2,12]],["Goede verbindingen met anderen",[5,6]],["Betrouwbaarheid, ook achter de schermen",[8,9]],["Zorgzaamheid",[10,11]]],
-["Er is schaarste in je district. Wat doe je?",["Nieuwe oplossingen uitvinden",[1,3]],["Gaan jagen of vissen",[4,7]],["Handel opzetten met andere districten",[5,6]],["Delen met wie het het hardst nodig heeft",[10,11]]],
-["Wat zeggen anderen over jou?",["Slim en creatief",[1,3]],["Moedig en eerlijk",[2,12]],["Een echte verbinder",[5,6]],["Zorgzaam en veerkrachtig",[10,11]]],
-["Je moet een lange reis voorbereiden. Wat doe je?",["Voedsel en vistuig verzamelen",[4,9]],["Zorgen dat iedereen veilig is",[2,10]],["Energie en voorraad regelen",[5,11]],["Tenten en kleding maken van hout en stof",[7,8]]],
-["Je zit zonder materiaal. Wat nu?",["Iets slims bouwen van restmateriaal",[3,12]],["Elegant improviseren en opvallen",[1,6]],["Samen met de gemeenschap een plan maken",[5,11]],["Met mijn handen iets maken",[7,8]]],
-["Waar voel je je het meest thuis?",["In een werkplaats of mijn",[3,12]],["Bij het water of op het land",[4,9]],["Waar ik anderen kan beschermen",[2,10]],["In een bos of atelier",[7,8]]],
-["Wat motiveert jou het meest?",["Een raadsel oplossen met weinig middelen",[3,12]],["Rust en vrijheid",[4,9]],["Uitblinken en nieuwe plekken zien",[1,6]],["Iets nuttigs doen voor iedereen",[5,11]]],
-["Hoe pak je een lastige taak aan?",["Slim en vindingrijk",[3,12]],["Kalm en geduldig",[4,9]],["Met stijl en flair",[1,6]],["Sterk en beschermend",[2,10]]]
-];
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let run=[],index=0,answers=[];
-const app=document.getElementById("app");
-const focusHeading=()=>{const h=app.querySelector("h1,h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}};
-function home(){app.innerHTML=`<h1>Welk district <span class="gold">past bij jou?</span></h1><p>Ontdek waar jij thuishoort in de wereld van The Hunger Games. Beantwoord ${questions.length} vragen over jouw talenten, keuzes en persoonlijkheid.</p><div class="card"><div class="badge">${questions.length} vragen · 12 districten</div><h2>De keuze is aan jou.</h2><p>Er zijn geen juiste of foute antwoorden. Kies telkens het antwoord dat het beste bij jou past.</p><button class="btn" id="start">Start de quiz →</button></div>`;document.getElementById("start").onclick=()=>{run=shuffle(questions).map(q=>({t:q[0],o:shuffle(q.slice(1))}));index=0;answers=[];showQuestion()}}
-function showQuestion(){const N=run.length,q=run[index];app.innerHTML=`<div class="card"><div class="meta"><span>Jouw reis door Panem</span><span>Vraag ${index+1} / ${N}</span></div><div class="progress"><span style="width:${(index/N)*100}%"></span></div><h2>${q.t}</h2><div id="options" role="group"></div>${index?'<button class="btn secondary" id="back">← Vorige vraag</button>':''}</div>`;const opts=document.getElementById("options");q.o.forEach((a,i)=>{const b=document.createElement("button");b.className="choice";b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${a[0]}</span>`;b.onclick=()=>{answers[index]=a[1];index++;index===N?result():showQuestion()};opts.appendChild(b)});if(index)document.getElementById("back").onclick=()=>{index--;showQuestion()};focusHeading()}
-function result(){const scores=Array(12).fill(0);answers.forEach(ids=>ids.forEach(id=>scores[id-1]+=1/ids.length));const best=Math.max(...scores),winners=scores.map((s,i)=>Math.abs(s-best)<1e-9?i:-1).filter(i=>i>=0);const d=districts[winners[Math.floor(Math.random()*winners.length)]];const tie=winners.length>1?`<p class="small">Je scoorde even hoog voor ${winners.map(i=>"district "+districts[i].n).join(" en ")}. We hebben er willekeurig één gekozen.</p>`:"";app.innerHTML=`<div class="card"><div class="eyebrow">Jouw resultaat</div><div class="result-number">${String(d.n).padStart(2,"0")}</div><h2>Welkom in <span class="gold">district ${d.n}</span></h2><div class="badge">${d.name}</div><p>Dit district staat bekend om ${d.work}.</p><p>${d.desc}</p><div class="tags">${d.tags.map(t=>`<span>${t}</span>`).join("")}</div>${tie}<p class="small">Je resultaat is een speelse inschatting op basis van je antwoorden.</p><div class="actions"><button class="btn" id="again">Opnieuw spelen ↻</button></div></div>`;document.getElementById("again").onclick=home;focusHeading()}
-home();
-</script>
+  <main>
+    <div class="top">
+      <div class="eyebrow">
+        Een quiz voor fans van The Hunger Games
+      </div>
+    </div>
+
+    <div class="logo-wrap">
+      <img
+        class="logo"
+        src="image.png"
+        alt="Het Hunger Games-logo met de spotgaai en vlammen"
+      >
+    </div>
+
+    <div id="app" aria-live="polite"></div>
+
+    <footer>
+      Onafhankelijke fanquiz · Niet verbonden aan de officiële makers van The Hunger Games.
+    </footer>
+  </main>
+
+  <script>
+    const districts = [
+      {
+        n: 1,
+        name: "Luxe",
+        work: "luxeproducten en juwelen",
+        desc: "Je houdt van schoonheid, kwaliteit en jezelf onderscheiden. Je hebt oog voor presentatie en gaat graag voor een resultaat waar je trots op kunt zijn.",
+        tags: ["Ambitieus", "Creatief", "Oog voor detail"]
+      },
+      {
+        n: 2,
+        name: "Steen en kracht",
+        work: "steenbewerking en verdediging",
+        desc: "Je bent vastberaden en houdt ervan om sterk te staan, zeker wanneer anderen op je rekenen. Je voelt je thuis in een omgeving waar discipline en doorzettingsvermogen tellen.",
+        tags: ["Vastberaden", "Moedig", "Gedisciplineerd"]
+      },
+      {
+        n: 3,
+        name: "Technologie",
+        work: "technologie en elektronica",
+        desc: "Je denkt graag na over hoe dingen werken. Met nieuwsgierigheid en slimme oplossingen pak je problemen aan die anderen misschien over het hoofd zien.",
+        tags: ["Nieuwsgierig", "Analytisch", "Vindingrijk"]
+      },
+      {
+        n: 4,
+        name: "Visserij",
+        work: "visserij en het leven aan zee",
+        desc: "Je bent zelfstandig, handig en past je goed aan. Net als de inwoners van het vissersdistrict vertrouw je op je vaardigheden en blijf je kalm wanneer het moeilijk wordt.",
+        tags: ["Zelfstandig", "Handig", "Flexibel"]
+      },
+      {
+        n: 5,
+        name: "Energie",
+        work: "energie en elektriciteit",
+        desc: "Je ziet graag hoe alles met elkaar verbonden is. Je vindt het interessant om oplossingen te bedenken die een hele gemeenschap vooruithelpen.",
+        tags: ["Praktisch", "Nieuwsgierig", "Oplossingsgericht"]
+      },
+      {
+        n: 6,
+        name: "Transport",
+        work: "transport en vervoer",
+        desc: "Je houdt ervan om vooruit te gaan en nieuwe wegen te ontdekken. Je bent flexibel en denkt graag na over hoe mensen en middelen op de juiste plek komen.",
+        tags: ["Avontuurlijk", "Flexibel", "Praktisch"]
+      },
+      {
+        n: 7,
+        name: "Hout",
+        work: "bosbouw en houtbewerking",
+        desc: "Je steekt graag de handen uit de mouwen en voelt je thuis in de natuur. Je bent rechtuit en blijft doorwerken wanneer een taak lastig wordt.",
+        tags: ["Sterk", "Rechtuit", "Doorzetter"]
+      },
+      {
+        n: 8,
+        name: "Textiel",
+        work: "textiel en kleding",
+        desc: "Je maakt graag iets bruikbaars met je eigen handen. Je hebt oog voor vorm en detail en werkt met geduld aan een resultaat dat anderen kunnen gebruiken.",
+        tags: ["Creatief", "Geduldig", "Handig"]
+      },
+      {
+        n: 9,
+        name: "Graan",
+        work: "graanproductie",
+        desc: "Je bent betrouwbaar en begrijpt dat ook het werk achter de schermen belangrijk is. Je zet door en helpt graag mee aan iets waar iedereen baat bij heeft.",
+        tags: ["Betrouwbaar", "Geduldig", "Behulpzaam"]
+      },
+      {
+        n: 10,
+        name: "Veeteelt",
+        work: "veeteelt",
+        desc: "Je zorgt graag voor anderen en bent niet bang om verantwoordelijkheid te nemen. Je houdt van praktisch werk en voelt goed aan wat mensen of dieren nodig hebben.",
+        tags: ["Zorgzaam", "Verantwoordelijk", "Praktisch"]
+      },
+      {
+        n: 11,
+        name: "Landbouw",
+        work: "landbouw en oogsten",
+        desc: "Je bent veerkrachtig, zorgzaam en hecht veel waarde aan eerlijkheid. Je werkt hard en vindt het belangrijk om de mensen om je heen te steunen.",
+        tags: ["Veerkrachtig", "Zorgzaam", "Rechtvaardig"]
+      },
+      {
+        n: 12,
+        name: "Mijnbouw",
+        work: "steenkoolmijnen",
+        desc: "Je bent vindingrijk en trouw aan de mensen die belangrijk voor je zijn. Ook als de omstandigheden moeilijk zijn, zoek je een manier om door te gaan.",
+        tags: ["Trouw", "Vindingrijk", "Veerkrachtig"]
+      }
+    ];
+
+    const questions = [
+      [
+        "Je krijgt een vrije dag in Panem. Wat doe je?",
+        ["Een zware training of klus aanpakken", [2, 7]],
+        ["Een tocht langs het water maken", [4, 6]],
+        ["Helpen op een boerderij", [9, 10]],
+        ["Tijd doorbrengen met mijn naasten", [11, 12]]
+      ],
+      [
+        "Welke taak neem je op tijdens het oogstfeest?",
+        ["De versiering en kleding verzorgen", [1, 8]],
+        ["De lichten en machines regelen", [3, 5]],
+        ["Het eten klaarmaken", [9, 10]],
+        ["Iedereen aanmoedigen om vol te houden", [11, 12]]
+      ],
+      [
+        "Een brug is ingestort. Wat doe je?",
+        ["Een mooi, stevig nieuw ontwerp maken", [1, 8]],
+        ["Zwaar materiaal helpen verplaatsen", [2, 7]],
+        ["Een andere route zoeken", [4, 6]],
+        ["Samen een noodoplossing bedenken", [11, 12]]
+      ],
+      [
+        "Je mag een nieuw beroep leren. Welk kies je?",
+        ["Kleermaker of juwelier", [1, 8]],
+        ["Bewaker of houthakker", [2, 7]],
+        ["Technicus", [3, 5]],
+        ["Veehouder of graanteler", [9, 10]]
+      ],
+      [
+        "Wat is jouw sterkste kant?",
+        ["Oog voor schoonheid en detail", [1, 8]],
+        ["Kracht en doorzettingsvermogen", [2, 7]],
+        ["Slim problemen oplossen", [3, 5]],
+        ["Me overal aan aanpassen", [4, 6]]
+      ],
+      [
+        "Wat bewonder je het meest in Katniss?",
+        ["Haar moed tegenover onrecht", [2, 12]],
+        ["Haar overlevingsinstinct in de natuur", [4, 7]],
+        ["Haar geduld en precisie met pijl en boog", [8, 9]],
+        ["Haar zorg voor haar familie", [10, 11]]
+      ],
+      [
+        "Je moet iets nieuws bedenken voor je district. Wat wordt het?",
+        ["Een slimme uitvinding", [1, 3]],
+        ["Een betere manier om het bos te gebruiken", [4, 7]],
+        ["Een netwerk dat districten verbindt", [5, 6]],
+        ["Een nieuwe techniek voor stof of graan", [8, 9]]
+      ],
+      [
+        "Wat vind je het belangrijkst in een bondgenoot?",
+        ["Standvastigheid", [2, 12]],
+        ["Goede verbindingen met anderen", [5, 6]],
+        ["Betrouwbaarheid, ook achter de schermen", [8, 9]],
+        ["Zorgzaamheid", [10, 11]]
+      ],
+      [
+        "Er is schaarste in je district. Wat doe je?",
+        ["Nieuwe oplossingen uitvinden", [1, 3]],
+        ["Gaan jagen of vissen", [4, 7]],
+        ["Handel opzetten met andere districten", [5, 6]],
+        ["Delen met wie het het hardst nodig heeft", [10, 11]]
+      ],
+      [
+        "Wat zeggen anderen over jou?",
+        ["Slim en creatief", [1, 3]],
+        ["Moedig en eerlijk", [2, 12]],
+        ["Een echte verbinder", [5, 6]],
+        ["Zorgzaam en veerkrachtig", [10, 11]]
+      ],
+      [
+        "Je moet een lange reis voorbereiden. Wat doe je?",
+        ["Voedsel en vistuig verzamelen", [4, 9]],
+        ["Zorgen dat iedereen veilig is", [2, 10]],
+        ["Energie en voorraad regelen", [5, 11]],
+        ["Tenten en kleding maken van hout en stof", [7, 8]]
+      ],
+      [
+        "Je zit zonder materiaal. Wat nu?",
+        ["Iets slims bouwen van restmateriaal", [3, 12]],
+        ["Elegant improviseren en opvallen", [1, 6]],
+        ["Samen met de gemeenschap een plan maken", [5, 11]],
+        ["Met mijn handen iets maken", [7, 8]]
+      ],
+      [
+        "Waar voel je je het meest thuis?",
+        ["In een werkplaats of mijn", [3, 12]],
+        ["Bij het water of op het land", [4, 9]],
+        ["Waar ik anderen kan beschermen", [2, 10]],
+        ["In een bos of atelier", [7, 8]]
+      ],
+      [
+        "Wat motiveert jou het meest?",
+        ["Een raadsel oplossen met weinig middelen", [3, 12]],
+        ["Rust en vrijheid", [4, 9]],
+        ["Uitblinken en nieuwe plekken zien", [1, 6]],
+        ["Iets nuttigs doen voor iedereen", [5, 11]]
+      ],
+      [
+        "Hoe pak je een lastige taak aan?",
+        ["Slim en vindingrijk", [3, 12]],
+        ["Kalm en geduldig", [4, 9]],
+        ["Met stijl en flair", [1, 6]],
+        ["Sterk en beschermend", [2, 10]]
+      ]
+    ];
+
+    function shuffle(array) {
+      const result = [...array];
+
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+
+      return result;
+    }
+
+    let run = [];
+    let index = 0;
+    let answers = [];
+
+    const app = document.getElementById("app");
+
+    function focusHeading() {
+      const heading = app.querySelector("h1, h2");
+
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+    }
+
+    function home() {
+      app.innerHTML = `
+        <h1>
+          Welk district <span class="gold">past bij jou?</span>
+        </h1>
+
+        <p class="intro">
+          Ontdek waar jij thuishoort in de wereld van The Hunger Games.
+          Beantwoord ${questions.length} vragen over jouw talenten,
+          keuzes en persoonlijkheid.
+        </p>
+
+        <div class="card">
+          <div class="badge">
+            ${questions.length} vragen · 12 districten
+          </div>
+
+          <h2>De keuze is aan jou.</h2>
+
+          <p>
+            Er zijn geen juiste of foute antwoorden.
+            Kies telkens het antwoord dat het beste bij jou past.
+          </p>
+
+          <button class="btn" id="start">
+            Start de quiz →
+          </button>
+        </div>
+      `;
+
+      document.getElementById("start").onclick = () => {
+        run = shuffle(questions).map(question => ({
+          text: question[0],
+          options: shuffle(question.slice(1))
+        }));
+
+        index = 0;
+        answers = [];
+        showQuestion();
+      };
+    }
+
+    function showQuestion() {
+      const total = run.length;
+      const question = run[index];
+
+      app.innerHTML = `
+        <div class="card">
+          <div class="meta">
+            <span>Jouw reis door Panem</span>
+            <span>Vraag ${index + 1} / ${total}</span>
+          </div>
+
+          <div class="progress">
+            <span style="width: ${(index / total) * 100}%"></span>
+          </div>
+
+          <h2>${question.text}</h2>
+
+          <div id="options" role="group"></div>
+
+          ${
+            index > 0
+              ? '<button class="btn secondary" id="back">← Vorige vraag</button>'
+              : ""
+          }
+        </div>
+      `;
+
+      const options = document.getElementById("options");
+
+      question.options.forEach((answer, answerIndex) => {
+        const button = document.createElement("button");
+
+        button.className = "choice";
+
+        button.innerHTML = `
+          <span class="letter">
+            ${String.fromCharCode(65 + answerIndex)}
+          </span>
+          <span>${answer[0]}</span>
+        `;
+
+        button.onclick = () => {
+          answers[index] = answer[1];
+          index++;
+
+          if (index === total) {
+            result();
+          } else {
+            showQuestion();
+          }
+        };
+
+        options.appendChild(button);
+      });
+
+      if (index > 0) {
+        document.getElementById("back").onclick = () => {
+          index--;
+          showQuestion();
+        };
+      }
+
+      focusHeading();
+    }
+
+    function result() {
+      const scores = Array(12).fill(0);
+
+      answers.forEach(ids => {
+        ids.forEach(id => {
+          scores[id - 1] += 1 / ids.length;
+        });
+      });
+
+      const best = Math.max(...scores);
+
+      const winners = scores
+        .map((score, i) => Math.abs(score - best) < 1e-9 ? i : -1)
+        .filter(i => i >= 0);
+
+      const selected = winners[Math.floor(Math.random() * winners.length)];
+      const district = districts[selected];
+
+      const tie = winners.length > 1
+        ? `
+          <p class="small">
+            Je scoorde even hoog voor
+            ${winners.map(i => "district " + districts[i].n).join(" en ")}.
+            We hebben er willekeurig één gekozen.
+          </p>
+        `
+        : "";
+
+      app.innerHTML = `
+        <div class="card">
+          <div class="eyebrow">Jouw resultaat</div>
+
+          <div class="result-number">
+            ${String(district.n).padStart(2, "0")}
+          </div>
+
+          <h2>
+            Welkom in <span class="gold">district ${district.n}</span>
+          </h2>
+
+          <div class="badge">${district.name}</div>
+
+          <p>
+            Dit district staat bekend om ${district.work}.
+          </p>
+
+          <p>${district.desc}</p>
+
+          <div class="tags">
+            ${district.tags.map(tag => `<span>${tag}</span>`).join("")}
+          </div>
+
+          ${tie}
+
+          <p class="small">
+            Je resultaat is een speelse inschatting op basis van je antwoorden.
+          </p>
+
+          <button class="btn" id="again">
+            Opnieuw spelen ↻
+          </button>
+        </div>
+      `;
+
+      document.getElementById("again").onclick = home;
+      focusHeading();
+    }
+
+    home();
+  </script>
 </body>
+
 </html>
